@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Form</title>
+
+<style>
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+        min-height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(135deg, peachpuff);
+        padding:30px;
+    }
+
+    .main{
+        display:flex;
+        gap:40px;
+    }
+
+    .container{
+        width:430px;
+        background:white;
+        padding:25px;
+        border-radius:15px;
+        box-shadow:0 0 20px rgba(0,0,0,0.3);
+    }
+
+    h2{
+        text-align:center;
+        color:#999;
+        margin-bottom:20px;
+    }
+
+    label{
+        font-weight:bold;
+    }
+
+    input[type=text],
+    input[type=email],
+    textarea,
+    select{
+        width:100%;
+        padding:10px;
+        margin-top:5px;
+        margin-bottom:10px;
+        border:1px solid #999;
+        border-radius:5px;
+        font-size:15px;
+    }
+
+    textarea{
+        resize:none;
+    }
+
+    input[type=radio],
+    input[type=checkbox]{
+        width:auto;
+        margin-right:5px;
+    }
+
+    .buttons{
+        display:flex;
+        justify-content:space-between;
+        margin-top:20px;
+    }
+
+    input[type=submit]{
+        background:green;
+        color:white;
+        border:none;
+        padding:10px 20px;
+        border-radius:5px;
+        cursor:pointer;
+    }
+
+    input[type=reset]{
+        background:red;
+        color:white;
+        border:none;
+        padding:10px 20px;
+        border-radius:5px;
+        cursor:pointer;
+    }
+
+    .error{
+        color:red;
+        font-size:13px;
+    }
+
+    .details p{
+        margin:15px 0;
+        font-size:17px;
+    }
+
+    .details{
+        display:none;
+    }
+
+    .error{
+        display:block;
+        color:red;
+        font-size:13px;
+        margin-top:-5px;
+        margin-bottom:10px;
+    }
+
+    </style>
+
+        </head>
+
+        <body>
+
+            <div class="main">
+
+            <div class="container">
+
+            <h2>Registration Form</h2>
+
+            <form onsubmit="return showData(event)">
+
+            <label>Name</label>
+            <input type="text" id="name" oninput="clearError('nameError')">
+            <span id="nameError" class="error"></span>
+
+            <label>Email</label>
+            <input type="email" id="email" oninput="clearError('emailError')">
+            <span id="emailError" class="error"></span>
+
+            <label>Address</label>
+            <textarea id="address" rows="4"oninput="clearError('addressError')"></textarea>
+            <span id="addressError" class="error"></span>
+
+            <label>Gender</label><br><br>
+
+            <input type="radio" name="gender" value="Male" onchange="clearError('genderError')">Male
+            <input type="radio" name="gender" value="Female" onchange="clearError('genderError')">Female
+            <input type="radio" name="gender" value="Other" onchange="clearError('genderError')">Other
+
+            <br>
+            <span id="genderError" class="error"></span>
+
+            <br><br>
+
+            <label>Qualification</label>
+
+            <select id="qualification" onchange="clearError('qualError')">
+            <option value="">--Select Qualification--</option>
+            <option>10th</option>
+            <option>12th</option>
+            <option>Diploma</option>
+            <option>UG</option>
+            <option>PG</option>
+            </select>
+
+            <span id="qualError" class="error"></span>
+
+            <br>
+
+            <label>Skills</label><br><br>
+
+            <input type="checkbox" name="skills" value="HTML" onchange="clearError('skillError')">HTML
+            <input type="checkbox" name="skills" value="CSS" onchange="clearError('skillError')">CSS
+            <input type="checkbox" name="skills" value="JavaScript" onchange="clearError('skillError')">JavaScript
+            <input type="checkbox" name="skills" value="Java"onchange="clearError('skillError')">Java
+
+            <br>
+
+            <span id="skillError" class="error"></span>
+
+            <div class="buttons">
+
+            <input type="submit" value="Preview">
+
+            <input type="reset" value="Reset">
+
+            </div>
+
+</form>
+
+</div>
+
+<div class="container details">
+
+<h2>Student Details</h2>
+
+<p><b>Name :</b> <span id="sname"></span></p>
+
+<p><b>Email :</b> <span id="semail"></span></p>
+
+<p><b>Address :</b> <span id="saddress"></span></p>
+
+<p><b>Gender :</b> <span id="sgender"></span></p>
+
+<p><b>Qualification :</b> <span id="squal"></span></p>
+
+<p><b>Skills :</b> <span id="sskills"></span></p>
+
+<div class="buttons">
+
+            <input type="button" onclick="success()" value="Submit">
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function showData(event){
+
+event.preventDefault();
+
+document.querySelectorAll(".error").forEach(function(e){
+    e.innerHTML="";
+});
+
+let valid=true;
+
+let name=document.getElementById("name").value.trim();
+let email=document.getElementById("email").value.trim();
+let address=document.getElementById("address").value.trim();
+let qualification=document.getElementById("qualification").value;
+
+if(name==""){
+document.getElementById("nameError").innerHTML="* Please Enter Name";
+valid=false;
+}
+
+if(email==""){
+document.getElementById("emailError").innerHTML="* Please Enter Email";
+valid=false;
+}
+
+if(address==""){
+document.getElementById("addressError").innerHTML="* Please Enter Address";
+valid=false;
+}
+
+let gender=document.querySelector('input[name="gender"]:checked');
+
+if(!gender){
+document.getElementById("genderError").innerHTML="* Please Select Gender";
+valid=false;
+}
+
+if(qualification==""){
+document.getElementById("qualError").innerHTML="* Please Select Qualification";
+valid=false;
+}
+
+let skills=document.querySelectorAll('input[name="skills"]:checked');
+
+if(skills.length==0){
+document.getElementById("skillError").innerHTML="* Please Select Skills";
+valid=false;
+}
+
+if(!valid){
+return false;
+}
+
+document.querySelector(".details").style.display="block";
+
+document.getElementById("sname").innerHTML=name;
+document.getElementById("semail").innerHTML=email;
+document.getElementById("saddress").innerHTML=address;
+document.getElementById("sgender").innerHTML=gender.value;
+document.getElementById("squal").innerHTML=qualification;
+
+let skillText="";
+
+skills.forEach(function(item){
+skillText+=item.value+" ";
+});
+
+document.getElementById("sskills").innerHTML=skillText;
+
+return false;
+
+}
+
+function clearError(id){
+    document.getElementById(id).innerHTML = "";
+}
+
+function success(){
+    var name=document.getElementById("name").value;
+    localStorage.setItem("username",name);
+    window.location.href="success.html"
+    
+}
+
+</script>
+
+</body>
+</html>
